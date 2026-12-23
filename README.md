@@ -5,6 +5,7 @@ Derleme adımı olmayan statik site. Vercel, `main` dalına gelen her değişikl
 - `index.html`: metinler ve bölümler
 - `style.css`: görünüm
 - `cast.js`: karakterler ve kukla çizimleri
+- `demo.js`: uygulama simülasyonu; mobil uygulamanın ekranlarını taklit eder, ekranlar değişirse elle güncellenir
 - `app.js`: prompt metni ve sayfa davranışı
 
 Karakterler ve prompt metni uygulamadan alındı. Uygulamada değişirse burada da elle güncellenmeli.

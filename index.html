@@ -26,7 +26,7 @@
 <header class="hero">
   <nav class="wrap nav" aria-label="Site">
     <a class="brand" href="#ust" id="ust">Persona Perdesi</a>
-    <span class="links"><a href="#ayni-cevap">Fark ne?</a><a href="#nasil">Nasıl kurulur?</a><a href="#sorular">Sorular</a></span>
+    <span class="links"><a href="#uygulama">Uygulama</a><a href="#ayni-cevap">Fark ne?</a><a href="#nasil">Nasıl kurulur?</a><a href="#sorular">Sorular</a></span>
   </nav>
   <div class="wrap intro">
     <h1>Projenle konuşurken sıkılma.</h1>
@@ -79,22 +79,22 @@
   </div>
 </section>
 
-<section class="same" id="ayni-cevap">
-  <div class="wrap samegrid">
+<section class="demo" id="uygulama">
+  <div class="wrap">
+    <div class="dgiris">
+      <h2>Uygulamayı izle</h2>
+      <p>Mobil uygulamanın kısa bir simülasyonu. Örnekteki kişiler ve projeler kurgudur. Uygulama henüz herkese açık değil.</p>
+    </div>
+    <fieldset class="oyunlar"><legend>Karakter nereden gelsin?</legend>
+      <label><input type="radio" name="oyun" value="proje" checked><span>Projemden</span></label>
+      <label><input type="radio" name="oyun" value="kur"><span>Kendim kurayım</span></label>
+      <label><input type="radio" name="oyun" value="wa"><span>WhatsApp sohbetinden</span></label>
+    </fieldset>
     <div>
-      <h2>Cevap aynı, sohbet farklı</h2>
-      <p>Karakter yalnızca girişte ve kapanışta konuşur. Aradaki teknik cevap, kod, rapor ve belge normal üslupla yazılır. Personayı kapat, ne değiştiğini gör.</p>
-      <button class="switch" id="perde" role="switch" aria-checked="true"><i></i><span>Persona açık</span></button>
+      <ol id="adimlar"></ol>
+      <div class="kumanda" id="kumanda"><button class="btn" id="oynat" type="button">Oynat</button><button class="btn ince" id="ileri" type="button">Sonraki adım</button></div>
     </div>
-    <div class="chat">
-      <p class="q">Giriş ekranı neden iki kez yükleniyor?</p>
-      <div class="a">
-        <p class="fun" id="giris"></p>
-        <p>Efektin bağımlılık listesinde <code>user</code> nesnesi var. Bu nesne her render’da yeniden oluştuğu için efekt tekrar çalışıyor. Listeye <code>user</code> yerine <code>user.id</code> yaz.</p>
-        <p class="fun" id="cikis"></p>
-      </div>
-      <p class="cap">Örnek konuşma</p>
-    </div>
+    <div class="tel" aria-hidden="true"><div id="ekran"></div><div id="parmak"></div></div>
   </div>
 </section>
 
@@ -117,13 +117,21 @@
   </dl>
 </section>
 
-<section class="soon">
-  <div class="wrap">
-    <h2>Uygulamada dahası var</h2>
-    <p class="lead">Bu iki özellik uygulamada çalışıyor. Uygulama henüz herkese açık değil.</p>
-    <div class="two">
-      <div><h3>Kendi karakterini kur</h3><p>Adını, mizacını, mizah türünü, hitabını ve görünüşünü sen seç. Boş bıraktıklarını Claude doldurabilir.</p></div>
-      <div><h3>WhatsApp sohbetinden karakter</h3><p>Dışa aktardığın sohbetten bir kişi seç, karakter onun üslubuyla konuşsun. Yalnızca üslup alınır, ham sohbet saklanmaz. Karakter, sorulursa yapay zekâ taklidi olduğunu söyler.</p></div>
+<section class="same" id="ayni-cevap">
+  <div class="wrap samegrid">
+    <div>
+      <h2>Cevap aynı, sohbet farklı</h2>
+      <p>Karakter yalnızca girişte ve kapanışta konuşur. Aradaki teknik cevap, kod, rapor ve belge normal üslupla yazılır. Personayı kapat, ne değiştiğini gör.</p>
+      <button class="switch" id="perde" role="switch" aria-checked="true"><i></i><span>Persona açık</span></button>
+    </div>
+    <div class="chat">
+      <p class="q">Giriş ekranı neden iki kez yükleniyor?</p>
+      <div class="a">
+        <p class="fun" id="giris"></p>
+        <p>Efektin bağımlılık listesinde <code>user</code> nesnesi var. Bu nesne her render’da yeniden oluştuğu için efekt tekrar çalışıyor. Listeye <code>user</code> yerine <code>user.id</code> yaz.</p>
+        <p class="fun" id="cikis"></p>
+      </div>
+      <p class="cap">Örnek konuşma</p>
     </div>
   </div>
 </section>
@@ -143,5 +151,6 @@
 <noscript><p class="ns">Karakter seçmek ve promptu hazırlamak için JavaScript gerekli.</p></noscript>
 <script src="cast.js"></script>
 <script src="app.js"></script>
+<script src="demo.js"></script>
 </body>
 </html>
