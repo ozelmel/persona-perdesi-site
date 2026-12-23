@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://persona-perdesi-site.vercel.app/sitemap.xml
