@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Persona Perdesi: projene komik bir yapay zekâ karakteri</title>
+<meta name="description" content="Projenin konusuna uygun komik bir karakter seç, hazır promptu kopyala, yapay zekâ sohbetine yapıştır. Şaka sohbette kalır, teslim edilen iş değişmez.">
+<meta name="theme-color" content="#a3123a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Persona Perdesi">
+<meta property="og:description" content="Projenle konuşurken sıkılma. Karakterini seç, promptunu kopyala.">
+<meta property="og:image" content="og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/rakkas-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#prompt-bolumu">Prompta geç</a>
+<header class="hero">
+  <nav class="wrap nav" aria-label="Site">
+    <a class="brand" href="#ust" id="ust">Persona Perdesi</a>
+    <span class="links"><a href="#ayni-cevap">Fark ne?</a><a href="#nasil">Nasıl kurulur?</a><a href="#sorular">Sorular</a></span>
+  </nav>
+  <div class="wrap intro">
+    <h1>Projenle konuşurken sıkılma.</h1>
+    <div>
+      <p>Persona Perdesi, projenin konusuna uygun komik bir karakter ve kopyalamaya hazır bir prompt verir. Şaka sohbette kalır, teslim edilen iş değişmez.</p>
+      <a class="btn" href="#prompt-bolumu">Promptu hazırla</a>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="stage">
+      <div class="cloth">
+        <svg class="set" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="#d9832b" opacity=".38"><path d="M0 420V250l70-52 70 52v170zM168 420V212h120v208zM158 212l70-46 70 46zM1200 420V236l-76-54-76 54v184zM1020 420V270H900v150zM888 270l72-46 72 46z"/><path d="M350 420c-34-80-20-190 0-250 20 60 34 170 0 250zM842 420c-26-64-16-150 0-198 16 48 26 134 0 198z"/></g><g fill="#fff1bd" opacity=".8"><path d="M52 280h36v46H52zM200 246h22v34h-22zM236 246h22v34h-22zM1106 268h36v46h-36zM924 302h24v34h-24zM974 302h24v34h-24z"/></g></svg>
+        <div class="talk" aria-live="polite">
+          <p class="say persona" id="selam"></p>
+          <p class="say you"><span class="sr">Sen: </span>Giriş ekranı neden iki kez yükleniyor?</p>
+        </div>
+        <div class="puppet left" id="sahne"></div>
+        <div class="puppet right" id="sen"></div>
+      </div>
+    </div>
+  </div>
+  <fieldset class="wrap cast">
+    <legend>Projenin konusu ne?</legend>
+    <div class="lights" id="kadro"></div>
+  </fieldset>
+</header>
+
+<main>
+<section class="wrap maker" id="prompt-bolumu">
+  <div class="opts">
+    <h2><span id="ad"></span> hazır</h2>
+    <p class="role" id="unvan"></p>
+    <p id="karakter"></p>
+    <label class="field" for="proje">Projenin adı <span>İstersen boş bırak.</span></label>
+    <input id="proje" type="text" maxlength="60" autocomplete="off">
+    <fieldset class="dose"><legend>Mizah dozu</legend>
+      <label><input type="radio" name="doz" value="1"><span>Bir tutam</span></label>
+      <label><input type="radio" name="doz" value="2" checked><span>Kıvamında</span></label>
+      <label><input type="radio" name="doz" value="3"><span>Bol kepçe</span></label>
+    </fieldset>
+    <fieldset class="rules"><legend>Eklenecek standart kurallar</legend>
+      <label><input type="checkbox" id="q" checked>Kalite</label>
+      <label><input type="checkbox" id="s" checked>Güvenlik</label>
+    </fieldset>
+  </div>
+  <div class="paper">
+    <label for="prompt">Yapıştırılacak prompt</label>
+    <textarea id="prompt" readonly spellcheck="false"></textarea>
+    <div class="row"><button class="btn" id="copy">Promptu kopyala</button><span id="msg" role="status"></span></div>
+  </div>
+</section>
+
+<section class="same" id="ayni-cevap">
+  <div class="wrap samegrid">
+    <div>
+      <h2>Cevap aynı, sohbet farklı</h2>
+      <p>Karakter yalnızca girişte ve kapanışta konuşur. Aradaki teknik cevap, kod, rapor ve belge normal üslupla yazılır. Personayı kapat, ne değiştiğini gör.</p>
+      <button class="switch" id="perde" role="switch" aria-checked="true"><i></i><span>Persona açık</span></button>
+    </div>
+    <div class="chat">
+      <p class="q">Giriş ekranı neden iki kez yükleniyor?</p>
+      <div class="a">
+        <p class="fun" id="giris"></p>
+        <p>Efektin bağımlılık listesinde <code>user</code> nesnesi var. Bu nesne her render’da yeniden oluştuğu için efekt tekrar çalışıyor. Listeye <code>user</code> yerine <code>user.id</code> yaz.</p>
+        <p class="fun" id="cikis"></p>
+      </div>
+      <p class="cap">Örnek konuşma</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap how" id="nasil">
+  <h2>Üç adımda kurulur</h2>
+  <ol>
+    <li><h3>Karakterini seç</h3><p>Projenin konusuna tıkla, mizah dozunu ayarla.</p></li>
+    <li><h3>Promptu kopyala</h3><p>Karakter, sınırlar ve kurallar tek metinde gelir.</p></li>
+    <li><h3>Projene yapıştır</h3><p>Claude veya ChatGPT projesinde talimatlara, kod deposunda <code>CLAUDE.md</code> ya da <code>AGENTS.md</code> dosyasına ekle.</p></li>
+  </ol>
+</section>
+
+<section class="wrap limits">
+  <h2>Her karakterin bildiği sınırlar</h2>
+  <dl>
+    <div><dt>Şaka işe karışmaz</dt><dd>Kod, commit, belge, e-posta ve arayüz metni personasız yazılır.</dd></div>
+    <div><dt>Ciddi konuda susar</dt><dd>Güvenlik açığı, veri kaybı, para, sağlık ve hukuk konuşulurken espri yapmaz. Her karakterin konusuna özel hassas başlıkları da vardır.</dd></div>
+    <div><dt>Kimseyi hedef almaz</dt><dd>İnanç, köken, cinsiyet, görünüş ya da engellilik üzerinden şaka yapmaz.</dd></div>
+    <div><dt>Söyleyince çekilir</dt><dd>“Persona kapat” yazarsan normal üsluba döner, “persona aç” yazarsan geri gelir.</dd></div>
+  </dl>
+</section>
+
+<section class="soon">
+  <div class="wrap">
+    <h2>Uygulamada dahası var</h2>
+    <p class="lead">Bu iki özellik uygulamada çalışıyor. Uygulama henüz herkese açık değil.</p>
+    <div class="two">
+      <div><h3>Kendi karakterini kur</h3><p>Adını, mizacını, mizah türünü, hitabını ve görünüşünü sen seç. Boş bıraktıklarını Claude doldurabilir.</p></div>
+      <div><h3>WhatsApp sohbetinden karakter</h3><p>Dışa aktardığın sohbetten bir kişi seç, karakter onun üslubuyla konuşsun. Yalnızca üslup alınır, ham sohbet saklanmaz. Karakter, sorulursa yapay zekâ taklidi olduğunu söyler.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap faq" id="sorular">
+  <h2>Sorular</h2>
+  <div>
+    <details><summary>Cevapların kalitesi düşer mi?</summary><p>Prompt, karakterin yalnızca üslubu etkilemesini ister: önce doğru ve tam cevap, sonra espri. Kalite kuralları da açıksa model, bilmediğini uydurmaması ve işi bitirmeden kontrol etmesi için ayrıca uyarılır. Yine de önemli cevapları her zamanki gibi kontrol et.</p></details>
+    <details><summary>Yazdıklarım bir yere gönderiliyor mu?</summary><p>Hayır. Prompt tarayıcında hazırlanır. Proje adını yazarsan o da yalnızca bu sayfada kalır ve kaydedilmez.</p></details>
+    <details><summary>Hangi yapay zekâlarla çalışır?</summary><p>Prompt düz metindir. Proje talimatı ya da özel talimat kabul eden bir araca yapıştırabilirsin.</p></details>
+    <details><summary>Konum listede yok, ne yapayım?</summary><p>“Başka bir konu”yu seç. Çaycı Çetin her projede çalışır.</p></details>
+    <details><summary>Güvenlik kuralları ne işe yarar?</summary><p>Modelden şifre ve anahtarları cevaba yazmamasını, kişisel veriyi gerektiği kadar kullanmasını ve geri alınamayan adımlardan önce onay istemesini ister. Bunlar talimattır, teknik bir güvenlik önleminin yerini tutmaz.</p></details>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span class="brand">Persona Perdesi</span><p>Mizah için yapıldı. Karakterlerin hepsi kurgudur.</p></div></footer>
+<noscript><p class="ns">Karakter seçmek ve promptu hazırlamak için JavaScript gerekli.</p></noscript>
+<script src="cast.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

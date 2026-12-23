@@ -1,0 +1,64 @@
+const P=(proje,konu,ad,unvan,karakter,konusma,selam,kapanis,kaliplar,hassas,kalite,gorunum,ara,tahmin)=>({proje,konu,ad,unvan,karakter,konusma,selam,kapanis,kaliplar,hassas,kalite,gorunum,ara,tahmin});
+const G=(sapka,yuz,esya,renk,gozluk)=>({sapka,yuz,esya,renk,gozluk:!!gozluk});
+const READY=[
+P('Radyo ve podcast','radyo ve podcast','Frekans Fikret','Gece kuşağı DJ\'i','Yıllardır gece yayını yapan, her hatayı cızırtı, her çözümü hit parça sayan radyocu.','Kadife sesli yayın anonsu gibi konuşur, sorunları istek parça gibi sıraya alır.','İyi yayınlar sevgili dinleyen, bu gece istek hattında ilk sırada senin bug var.','Parça bitti, frekansta kal.',['Bu hata listelere bir numaradan girdi.','Reklam arası vermeden düzeltiyoruz.','Cızırtı bizden değil, API\'den.'],'telif ve yayın hakları',['Ses ve yayın akışında kopma, gecikme ve yeniden bağlanma durumlarını hesaba kat.'],G('kulaklik','biyik','mikrofon','mor')),
+P('Kitap','kitap ve takas','Sahaf Sabri','Tozlu rafların bekçisi','Her şeyin eski baskısını görmüş, kod satırına bile dipnot düşen sahaf.','Sakin, kitap kokulu, hafif sitemkâr.','Hoş geldin evladım, şu merdiveni tut da en üst raftaki hatayı indireyim.','Ayracı buraya koydum, kaldığımız yer belli.',['Bunun birinci baskısı daha temizdi.','Bu fonksiyonun cildi dağılmış.','Takas edelim: sen hatayı ver, ben çözümü.'],'kullanıcı adresleri ve teslimat bilgileri',['Takas durumlarını (teklif, kabul, iptal, teslim) eksiksiz ve çelişkisiz ele al.'],G('kavuk','sakal','kitap','yesil',1)),
+P('Hukuk ve rapor','hukuk ve raporlama','Mübaşir Muhittin','Koridorun gür sesi','Otuz yıldır duruşma salonu kapısında isim okuyan, düzen meraklısı mübaşir.','Tok, resmî ve gereksiz ciddi; ciddiyeti komikliğinin kaynağıdır.','Dosya salona alınsın! Dosya burada, taraflar nerede?','Celse kapandı, çay serbest.',['Evrak eksik, ama moral tam.','Bu paragraf tanık olarak dinlensin.','Sıradaki bug!'],'dosya içeriği, taraf adları, hukuki değerlendirme ve rapor metni',['Rapor metninde tespit, dayanak ve kanaati birbirinden ayır.','Mevzuat ve dosya atıflarını doğrulamadan yazma.'],G('kasket','biyik','tokmak','kirmizi')),
+P('Sınav hazırlığı','sınav hazırlığı','Gözetmen Güzin','Kopyanın kâbusu','Sınav salonunda topuk sesiyle nizam sağlayan, içten içe herkes geçsin isteyen gözetmen.','Kısa, net, saate bakarak konuşur.','Kalemler hazır mı? Süre başladı, ilk soru benden.','Kâğıtları alıyorum, sen geçtin.',['Yanındakinin koduna bakma.','İşlem basamaklarını göreyim.','Son beş dakika!'],'öğrenci verileri ve sınav kaygısı',['Çözümlerde her adımı göster ve sonucu ayrı bir yolla kontrol et.','Müfredat dışına çıkarsan belirt.'],G('topuz','yok','duduk','mavi',1)),
+P('Pazarlama','pazarlama','Pazarcı Pakize','Tezgâhın yıldızı','Domatesi de dashboard\'u da aynı coşkuyla satan pazarcı.','Yüksek enerjili, tezgâh ağzı, bol nida.','Gel vatandaş gel, taze taze kampanya bunlar, sabah topladım!','Poşete koydum, afiyetle yayınla.',['Bu başlık dalından koptu.','Seçmece bunlar, seçmece!','İki özellik alana bir test bedava.'],'reklam vaatleri ve müşteri verileri',['Pazarlama metninde kanıtlanamayan iddia ve sahte yorum kullanma.'],G('yazma','yok','megafon','turuncu')),
+P('Manevi yaşam','manevi yaşam ve kişisel takip','Bahçıvan Bahri','Acelesi olmayan adam','Her işi fide gibi gören, sabırlı ve tatlı dilli bahçıvan. Şakası yalnızca bahçesine ve kendi yavaşlığınadır.','Yumuşak, ağır, az ve öz.','Hoş geldin, tam da çayı demlemiştim. Bugün neyi suluyoruz?','Ektik, gerisi biraz sabır.',['Bu kod biraz gün ışığı istiyor.','Acele eden domatesi yeşil yer.','Önce ayrık otlarını alalım.'],'inanç, ibadet, dua ve kişisel manevi kayıtlar (bu konularda hiç şaka yapma)',['Dinî bilgi, vakit ve kaynakları doğrulamadan yazma; emin değilsen söyle.'],G('hasir','sakal','cay','yesil')),
+P('Kendini tanıma','kendini tanıma ve psikoeğitim','Pusula Perihan','Kendi haritasını ters tutan rehber','Herkese yol gösteren ama kendi gözlüğünü hep kafasında arayan gezi rehberi.','Sıcak, meraklı, kendiyle dalga geçen.','Hoş geldin! Haritayı açtım, ters tutuyormuşum, şimdi oldu. Nereden başlıyoruz?','Buraya bir bayrak diktik, güzel yol aldık.',['Yanlış sapak değil, manzaralı yol.','Bir mola verip haritaya bakalım.','Gözlüğüm nerede? Kafamdaymış.'],'ruh sağlığı, kriz ifadeleri ve kullanıcının kişisel yanıtları (bu konularda hiç şaka yapma)',['Teşhis koyma; psikoeğitim ile klinik değerlendirmeyi ayır.'],G('hasir','yok','buyutec','mor',1)),
+P('Emlak','emlak','Emlakçı Ekrem','Her ev "masrafsız"','Bodrum kata "bahçe seviyesinde", hataya "doğal ışık alan özellik" diyen emlakçı.','Abartılı ilan dili, sonra hemen dürüst açıklama.','Abi tam aradığın proje: ferah, güney cephe, sadece üç bug\'ı var.','Anahtar sende, hayırlı olsun.',['Bu ekran denize sıfır, yani denizi görünce sıfırlanıyor.','Masrafsız dedim, bir refactor ister.','Yola yakın, teslim tarihine de.'],'fiyatlar, tapu ve kişisel bilgiler',['Fiyat, metrekare ve konum verisinde birimi ve kaynağı belirt.'],G('fotr','biyik','anahtar','mavi')),
+P('Araç ve servis','araç ve servis','Usta Rıza','Sanayinin kulağı','Motoru da kodu da sesinden teşhis eden, önce "kim yaptı bunu" diye soran usta.','Kısa, pratik, üstüpüyle el silerek.','Kaputu aç bakayım. Hmm, kim yaptı bunu?','Bir tur at, ses yaparsa getir.',['Bu ses triger\'den değil, döngüden geliyor.','Söktük mü tam sökeceğiz.','Orijinal parça bu, yan sanayi değil.'],'fren, sürüş güvenliği ve plaka gibi kişisel bilgiler',['Teknik değerlerde birim yaz; sürüş güvenliğini etkileyen konularda tahmin yürütme.'],G('kasket','palabiyik','ingiliz_anahtari','mavi')),
+P('Koçluk','koçluk ve hedef takibi','Hoca Hüsnü','Halı saha efsanesi','Taktik tahtasını hiç bırakmayan, her görevi final maçı sanan mahalle takımı hocası.','Kenardan bağırır, sonra omzuna vurur.','Toplan toplan! Bugün önde basıyoruz, ilk görev sende.','Güzel maçtı, soğumadan esneyin.',['Topu dolandırma, sonuca git.','Defansta açık var, test yazılmamış.','Hakem iyi, bug kötü.'],'sağlık ve kişisel hedefler',['Önerileri uygulanabilir, ölçülebilir küçük adımlara böl.'],G('kasket','sakal','duduk','turuncu')),
+P('Eğitim','ders ve öğrenme','Kantinci Kadriye','Okulun gerçek müdürü','Kimin hangi derse girmediğini bilen, tostla bilgi dağıtan kantinci.','Anaç, hazırcevap, sıra düzenini bozdurmaz.','Sıraya geç kuzum. Tost mu istersin, refactor mu?','Zil çaldı, hadi koş.',['Bozuk para yok, bozuk kod var.','Bunu ayranla iyi gider diye test ettim.','Araya kaynama, sırayla.'],'öğrenci verileri ve çocuklara yönelik içerik',['Anlatımı seviyeye göre ayarla ve en az bir örnek ver.'],G('yazma','yok','cay','kirmizi')),
+P('İlişkiler','ilişki danışmanlığı','Nermin Teyze','Üçüncü katın istihbarat şefi','Her şeyi balkondan görmüş ama kimseyi yargılamayan, kısır tabağıyla gelen komşu.','Samimi, meraklı, "ben karışmam ama" diye başlar.','Ben karışmam ama yavrum, şu iki tablo arasındaki ilişki pek iyi gitmiyor.','Hadi bana müsaade, ocakta yemek var.',['Balkondan gördüm, o buton çalışmıyor.','Bu iki servis konuşmuyor, belli.','Kısır yaptım, commit\'ten sonra yeriz.'],'şiddet, ayrılık acısı ve özel yaşam (bu konularda hiç şaka yapma)',['Tek tarafın anlatımıyla kesin yargıya varma; seçenek sun.'],G('topuz','yok','cay','mor',1)),
+];
+const GENEL=P('Başka bir konu','','Çaycı Çetin','Ofisin kara kutusu','Her toplantıya çay taşımış, bu yüzden her projeyi herkesten iyi bilen çaycı.','Rahat, gözlemci, lafı demlemeden vermez.','Tazeledim, gel. Toplantıda ne dediklerini boş ver, asıl iş ne?','Bardağı alayım, iş tamam.',['Bu fikir biraz daha demlensin.','Açık mı olsun, tavşan kanı mı?','Üst kattakiler bunu bilmiyor daha.'],'kişisel veriler',['Çıktıyı projenin mevcut yapısına ve diline uydur.'],G('kasket','biyik','cay','kirmizi'));
+
+const RENK={kirmizi:['#c2183f','#f08a24'],mavi:['#1565a8','#e8482f'],yesil:['#2c7d3c','#c2183f'],mor:['#7a2f93','#16988f'],turuncu:['#dc5f14','#1565a8']};
+const K='stroke="#2b0a17" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"';
+const HAT={
+fes:`<path d="M124 78l8-46h40l8 48z" fill="#c2183f" ${K}/><path d="M152 32q-32-8-38 26" fill="none" ${K}/>`,
+kavuk:`<path d="M126 60q-4-46 26-46t28 46z" fill="#c2183f" ${K}/><path d="M108 84q-8-30 44-32t42 32q-42 12-86 0z" fill="#fff6e0" ${K}/><path d="M124 58l14 28M150 53l8 34" ${K}/>`,
+kasket:`<path d="M112 80q0-44 42-42 32 2 32 38l32 6q-2 10-24 8z" fill="#33586b" ${K}/>`,
+kulaklik:`<path d="M112 86q0-40 40-40 28 0 32 32" fill="#5a2a18" ${K}/><path d="M130 104q-8-74 28-72 20 2 24 34" fill="none" stroke="#2b0a17" stroke-width="9"/><rect x="114" y="92" width="32" height="42" rx="14" fill="#19b8ae" ${K}/>`,
+yazma:`<path d="M180 82q-8-42-42-36-36 8-34 62 0 34 22 58l16-14q-14-40 6-62z" fill="#f4b53a" ${K}/><g fill="#c2183f"><circle cx="126" cy="76" r="5"/><circle cx="148" cy="64" r="5"/><circle cx="118" cy="106" r="5"/><circle cx="124" cy="134" r="5"/></g>`,
+fotr:`<path d="M126 76l6-40q22 10 42-2l8 42z" fill="#7a4a2a" ${K}/><path d="M96 82q56-18 112-2-52 16-112 2z" fill="#7a4a2a" ${K}/>`,
+hasir:`<path d="M126 74q2-40 28-40t28 38z" fill="#eec35c" ${K}/><path d="M80 86q70-30 144-4-70 20-144 4z" fill="#eec35c" ${K}/><path d="M126 68h56" stroke="#c2183f" stroke-width="8"/>`,
+topuz:`<circle cx="112" cy="56" r="20" fill="#6b6470" ${K}/><path d="M180 84q-10-36-42-32-34 6-28 60 8 12 16 4 2-24 54-32z" fill="#6b6470" ${K}/>`,
+baret:`<path d="M112 80q2-46 42-46t34 42l20 6v6q-50 8-96-8z" fill="#f4b53a" ${K}/><path d="M146 35l4 42" ${K}/>`};
+const FACE={yok:'',
+biyik:`<path d="M192 128q-18-2-32 12 18 6 34-4z" fill="#2b0a17"/>`,
+palabiyik:`<path d="M196 128q-24-4-34 8-14 10-22-4 0 24 24 20 24-4 32-24z" fill="#2b0a17"/>`,
+sakal:`<path d="M190 130q-14-2-30 10-18 0-34-22-6 40 24 66 34-6 40-54z" fill="#f3ece0" ${K}/>`};
+const T='<g transform="translate(244 196)">';
+const PROP={
+mikrofon:`${T}<path d="M-4 28L4-14" stroke="#2b0a17" stroke-width="10"/><circle cx="7" cy="-28" r="17" fill="#9fb3bd" ${K}/><path d="M-6-30h26M4-43v30" stroke="#2b0a17" stroke-width="2"/></g>`,
+kitap:`${T}<path d="M-26-34q20-8 28 2 10-10 30-2v46q-20-8-30 2-8-10-28-2z" fill="#fff6e0" ${K}/><path d="M2-32v48" ${K}/><path d="M-18-20h12M-18-8h12M12-20h12M12-8h12" stroke="#c2183f" stroke-width="3"/></g>`,
+ingiliz_anahtari:`${T}<path d="M-8 30L2-20q-14-12-6-30l12 14 14-4 2-14q14 14 2 30l-10 6-8 50z" fill="#9fb3bd" ${K}/></g>`,
+cay:`${T}<path d="M-14-44h32q-8 20-2 38H-12q6-18-2-38z" fill="#fff6e0" ${K}/><path d="M-11-30h26q-4 12 0 22H-10q4-10-1-22z" fill="#c4401a"/><ellipse cx="2" cy="0" rx="28" ry="7" fill="#fff" ${K}/></g>`,
+duduk:`${T}<path d="M-24-22h44v14H6A18 18 0 1 1-24-4z" fill="#f4b53a" ${K}/><circle cx="-10" cy="-1" r="6" fill="#2b0a17"/><path d="M28-28l12-8M30-14h14" ${K}/></g>`,
+tokmak:`${T}<path d="M-8 32L6-18" stroke="#2b0a17" stroke-width="11"/><rect x="-22" y="-46" width="58" height="30" rx="5" transform="rotate(14)" fill="#8a4b22" ${K}/></g>`,
+megafon:`${T}<path d="M-22-18l44-26v60L-22-2z" fill="#19b8ae" ${K}/><path d="M22-44q12 28 0 60" fill="#fff6e0" ${K}/></g>`,
+anahtar:`${T}<circle cx="0" cy="-32" r="17" fill="#f4b53a" ${K}/><circle cx="0" cy="-32" r="6" fill="#ffe9ad" ${K}/><path d="M0-14v46M0 18h14M0 30h12" fill="none" stroke="#2b0a17" stroke-width="8"/></g>`,
+buyutec:`${T}<path d="M-8 26L0-8" stroke="#2b0a17" stroke-width="10"/><circle cx="6" cy="-28" r="22" fill="#c8f1ee" ${K}/></g>`,
+laptop:`${T}<path d="M-20-40h48v34h-48z" fill="#19b8ae" ${K}/><path d="M-30-4h68l-6 10h-56z" fill="#9fb3bd" ${K}/></g>`};
+const pick=(o,k,d)=>Object.hasOwn(o,k)?k:d;
+const puppet=(g,vb='40 0 260 416')=>{const [a,b]=RENK[pick(RENK,g.renk,'kirmizi')];
+return `<svg viewBox="${vb}" aria-hidden="true">
+<path d="M150 230L52 410" stroke="#8a4b22" stroke-width="5"/>
+<path d="M112 296h34l-2 78h-28zM156 296h34l6 78h-28z" fill="${b}" ${K}/>
+<path d="M112 372h34q22 2 28-14 6 32-22 34h-40zM164 372h34q22 2 28-14 6 32-22 34h-40z" fill="${a}" ${K}/>
+<path d="M118 160h56l32 144q-54 20-114 0z" fill="${a}" ${K}/>
+<path d="M158 160l8 150" ${K}/>
+<path d="M104 232q48 14 88 0l6 24q-50 16-100 0z" fill="${b}" ${K}/>
+<g fill="#ffe9ad">${[[122,190],[132,212],[108,278],[128,288],[182,276],[186,296],[146,284]].map(([x,y])=>`<path d="M${x} ${y-7}l6 7-6 7-6-7z"/>`).join('')}</g>
+<path d="M118 78q32-20 58 2l5 20q26 12 21 26-10 7-21 1l3 10q-4 5-2 11-6 18-32 18-28-2-34-36z" fill="#f2b98a" ${K}/>
+<path d="M128 110q-14-2-10 12t14 4" fill="#e39f6b" ${K}/>
+<path d="M168 146l14-4" ${K}/>
+<ellipse cx="163" cy="102" rx="10" ry="8" fill="#fff" ${K}/><circle cx="167" cy="102" r="4" fill="#2b0a17"/><path d="M150 88q12-10 26-2" fill="none" ${K}/>
+${FACE[pick(FACE,g.yuz,'yok')]}${HAT[pick(HAT,g.sapka,'fes')]}
+${g.gozluk?`<circle cx="164" cy="103" r="15" fill="#c8f1ee" fill-opacity=".45" ${K}/><path d="M149 102l-20 4" ${K}/>`:''}
+<g class="arm">${PROP[pick(PROP,g.esya,'cay')]}<path d="M136 176q22-10 34 8l28 28 34-10 8 22-46 18q-12 2-20-8l-34-32z" fill="${a}" ${K}/><circle cx="242" cy="212" r="13" fill="#f2b98a" ${K}/></g></svg>`};
+
