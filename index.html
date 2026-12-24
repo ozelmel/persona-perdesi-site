@@ -71,11 +71,14 @@
       <label><input type="checkbox" id="q" checked>Kalite</label>
       <label><input type="checkbox" id="s" checked>Güvenlik</label>
     </fieldset>
+    <fieldset class="rules"><legend>Prompt boyu</legend>
+      <label><input type="checkbox" id="k">Kısa sürüm</label>
+    </fieldset>
   </div>
   <div class="paper">
     <label for="prompt">Yapıştırılacak prompt</label>
     <textarea id="prompt" readonly spellcheck="false"></textarea>
-    <div class="row"><button class="btn" id="copy">Promptu kopyala</button><span id="msg" role="status"></span></div>
+    <div class="row"><button class="btn" id="copy">Promptu kopyala</button><span id="msg" role="status"></span><span id="sayi"></span></div>
   </div>
 </section>
 
@@ -114,6 +117,16 @@
     <div><dt>Ciddi konuda susar</dt><dd>Güvenlik açığı, veri kaybı, para, sağlık ve hukuk konuşulurken espri yapmaz. Her karakterin konusuna özel hassas başlıkları da vardır.</dd></div>
     <div><dt>Kimseyi hedef almaz</dt><dd>İnanç, köken, cinsiyet, görünüş ya da engellilik üzerinden şaka yapmaz.</dd></div>
     <div><dt>Söyleyince çekilir</dt><dd>“Persona kapat” yazarsan normal üsluba döner, “persona aç” yazarsan geri gelir.</dd></div>
+  </dl>
+</section>
+
+<section class="wrap limits">
+  <h2>Uygulamada daha fazlası</h2>
+  <dl>
+    <div><dt>Sahne arkadaşı</dt><dd>İkinci bir karakter ara sıra sahneye girip tek cümleyle laf atar. Asıl cevabı yine kendi karakterin verir.</dd></div>
+    <div><dt>Bayatlamayan şaka</dt><dd>Karakter aynı espriyi tekrarlamaz, kendine ait küçük bir takıntısı olur ve ara sıra ona döner.</dd></div>
+    <div><dt>Kısa prompt</dt><dd>Karakter sınırı olan araçlar için promptun kısaltılmış sürümü hazırlanır.</dd></div>
+    <div><dt>Persona kodu</dt><dd>Tek satırlık kod, karakteri ve ayarlarını telefonla tarayıcı arasında taşır.</dd></div>
   </dl>
 </section>
 
