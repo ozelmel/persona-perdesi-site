@@ -71,8 +71,10 @@
       <label><input type="checkbox" id="q" checked>Kalite</label>
       <label><input type="checkbox" id="s" checked>Güvenlik</label>
     </fieldset>
-    <fieldset class="rules"><legend>Prompt boyu</legend>
-      <label><input type="checkbox" id="k">Kısa sürüm</label>
+    <fieldset class="dose"><legend>Prompt boyu</legend>
+      <label><input type="radio" name="boy" value="0" checked><span>Tam</span></label>
+      <label><input type="radio" name="boy" value="1"><span>Kısa</span></label>
+      <label><input type="radio" name="boy" value="2"><span>Mini</span></label>
     </fieldset>
   </div>
   <div class="paper">
@@ -125,9 +127,10 @@
   <dl>
     <div><dt>Sahne arkadaşı</dt><dd>İkinci bir karakter ara sıra sahneye girip tek cümleyle laf atar. Asıl cevabı yine kendi karakterin verir.</dd></div>
     <div><dt>Bayatlamayan şaka</dt><dd>Karakter aynı espriyi tekrarlamaz, kendine ait küçük bir takıntısı olur ve ara sıra ona döner.</dd></div>
-    <div><dt>Kısa prompt</dt><dd>Karakter sınırı olan araçlar için promptun kısaltılmış sürümü hazırlanır.</dd></div>
-    <div><dt>Sahne sınavı</dt><dd>Karakter üç denemeden geçer: hata bildirimi, kod isteği ve ciddi bir an. Kurallara uyup uymadığını promptu kullanmadan önce görürsün.</dd></div>
-    <div><dt>Persona kodu</dt><dd>Tek satırlık kod, karakteri ve ayarlarını telefonla tarayıcı arasında taşır.</dd></div>
+    <div><dt>Her yere uyan prompt</dt><dd>Claude projesi, CLAUDE.md dosyası ya da ChatGPT: prompt yapıştıracağın yere göre biçimlenir. Mini boy 1.500 karakterlik kutulara sığar.</dd></div>
+    <div><dt>Sahne sınavı</dt><dd>Karakter beş denemeden geçer: hata bildirimi, kod isteği, ciddi bir an, persona kapatma ve gizli anahtar. Takıldığı yerde eklenecek kuralı önerir.</dd></div>
+    <div><dt>Özel günler</dt><dd>İstersen karakter yılbaşında, bayramda ve senin yazdığın günlerde tek cümleyle kutlar.</dd></div>
+    <div><dt>Persona kodu ve kadro yedeği</dt><dd>Tek satırlık kod bir karakteri, yedek kodu bütün kadronu telefonla tarayıcı arasında taşır.</dd></div>
   </dl>
 </section>
 
