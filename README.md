@@ -1,6 +1,6 @@
 # Persona Perdesi tanıtım sitesi
 
-Derleme adımı olmayan statik site. Vercel, `main` dalına gelen her değişikliği yayınlar.
+Derleme adımı olmayan statik site. Asıl adresi https://ozelmel.github.io/persona-perdesi-site/ ve GitHub Pages, `main` dalına gelen her değişikliği yayınlar. Vercel de aynı daldan yayınlar, günlük sınırı dolarsa geride kalabilir.
 
 - `index.html`: metinler ve bölümler
 - `style.css`: görünüm
