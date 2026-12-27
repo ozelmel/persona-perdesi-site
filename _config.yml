@@ -1,0 +1,17 @@
+# GitHub Pages herkese açık olduğu için orada yalnız kapali.html görünür.
+# Tanıtım sitesinin kendisi Vercel'den, şifreli kapının (middleware.ts) arkasından yayınlanır.
+# Yeni bir dosya eklenirse buraya da yazılır.
+exclude:
+  - README.md
+  - app.js
+  - cast.js
+  - demo.js
+  - favicon.svg
+  - fonts/
+  - index.html
+  - middleware.ts
+  - og.png
+  - robots.txt
+  - sitemap.xml
+  - style.css
+  - vercel.json
